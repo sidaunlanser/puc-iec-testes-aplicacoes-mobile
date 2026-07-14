@@ -1,0 +1,31 @@
+# Flow 5 — JavaScript embutido (evalScript).
+# Conceito: evalScript roda JS inline; o que grava em `output` é lido via ${output.campo}.
+# (runScript: é pra ARQUIVO .js — pra JS inline use evalScript.)
+appId: com.puciec.cinefav
+---
+- evalScript: ${output.searchTerm = "Matrix"}
+
+- launchApp
+
+- tapOn:
+    id: "login-email-input"
+
+- inputText: "aluno@puc.br"
+
+- tapOn:
+    id: "login-password-input"
+
+- inputText: "1234"
+
+- tapOn:
+    id: "login-submit-button"
+
+- tapOn:
+    id: "movielist-search-button"
+
+- tapOn:
+    id: "search-input"
+
+- inputText: ${output.searchTerm}
+
+- assertVisible: "Matrix"
